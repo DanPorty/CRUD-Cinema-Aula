@@ -39,5 +39,12 @@ namespace CinemaApp
             cadastroSessao.MdiParent = this;
             cadastroSessao.Show();
         }
+
+        private void ingressoToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            CadastroIngresso cadastroIngresso = ConfigureDI.ServiceProvider.GetService<CadastroIngresso>();
+            cadastroIngresso.MdiParent = this;
+            cadastroIngresso.Show();
+        }
     }
 }

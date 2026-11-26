@@ -57,7 +57,10 @@ namespace CinemaApp.Infra
                     .ForMember(dest => dest.FilmeNome, opt => opt.MapFrom(src => src.Filme.Nome))
                     .ForMember(dest => dest.SalaId, opt => opt.MapFrom(src => src.Sala.Id))
                     .ForMember(dest => dest.Classificacao, opt => opt.MapFrom(src => src.Filme.Classificacao));
-                cfg.CreateMap<Ingresso, IngressoViewModel>().ReverseMap();
+                cfg.CreateMap<Ingresso, IngressoViewModel>()
+                    .ForMember(dest => dest.Filme, opt => opt.MapFrom(src => src.Sessao.Filme.Nome))
+                    .ForMember(dest => dest.Classificacao, opt => opt.MapFrom(src => src.Sessao.Filme.Classificacao))
+                    .ForMember(dest => dest.DataVenda, opt => opt.MapFrom(src => src.DataCompra));
                 cfg.CreateMap<IngressoItem, IngressoItemViewModel>().ReverseMap();
             }, NullLoggerFactory.Instance);
             #endregion
@@ -68,6 +71,7 @@ namespace CinemaApp.Infra
             Services.AddTransient<CadastroFilme, CadastroFilme>();
             Services.AddTransient<CadastroSala, CadastroSala>();
             Services.AddTransient<CadastroSessao, CadastroSessao>();
+            Services.AddTransient<CadastroIngresso, CadastroIngresso>();
 
             ServiceProvider = Services.BuildServiceProvider();
         }
